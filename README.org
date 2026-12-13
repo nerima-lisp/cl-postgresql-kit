@@ -1,5 +1,5 @@
 #+TITLE: cl-postgresql-kit
-[[https://nerima-lisp.github.io/cl-postgresql-kit/][https://img.shields.io/badge/docs-orgsite-0a7a5a]]
+[[https://nerima-lisp.github.io/cl-postgresql-kit/][https://img.shields.io/badge/docs-nerima--lisp.github.io-teal]]
 
 =cl-postgresql-kit= is a PostgreSQL wire-protocol client for Common Lisp. It provides connections, typed results, pooling, COPY, and replication primitives.
 
