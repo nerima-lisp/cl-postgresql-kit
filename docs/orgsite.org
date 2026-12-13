@@ -1,0 +1,16 @@
+#+TITLE: cl-postgresql-kit
+#+DESCRIPTION: A Common Lisp PostgreSQL wire-protocol client with typed results, pooling, COPY, and replication support
+#+SITE_URL: https://nerima-lisp.github.io/cl-postgresql-kit/
+#+REPO_URL: https://github.com/nerima-lisp/cl-postgresql-kit
+
+- [[file:src/index.org][Home]]
+- [[file:src/getting-started.org][Getting Started]]
+- Guide
+  - [[file:src/guide/core-concepts.org][Core Concepts]]
+- Reference
+  - [[file:src/reference/api.org][API]]
+  - [[file:src/reference/conditions.org][Conditions]]
+  - [[file:src/reference/architecture.org][Architecture]]
+  - [[file:src/reference/compatibility.org][Compatibility]]
+- Project
+  - [[file:src/project/development.org][Development]]

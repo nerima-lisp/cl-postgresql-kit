@@ -1,0 +1,101 @@
+#+TITLE: cl-postgresql-kit
+[[https://nerima-lisp.github.io/cl-postgresql-kit/][https://img.shields.io/badge/docs-orgsite-0a7a5a]]
+
+=cl-postgresql-kit= is a PostgreSQL wire-protocol client for Common Lisp. It provides connections, typed results, pooling, COPY, and replication primitives.
+
+The [[https://nerima-lisp.github.io/cl-postgresql-kit/][documentation site]] contains the getting-started guide, API reference, compatibility notes, and development instructions.
+
+* Quick Start
+#+begin_src lisp
+(asdf:load-system "cl-postgresql-kit")
+
+(let ((connection
+        (cl-postgresql-kit:make-connection-from-string "")))
+  (unwind-protect
+       (progn
+         (cl-postgresql-kit:connect connection)
+         (let ((result (cl-postgresql-kit:query connection "select 1")))
+           (cl-postgresql-kit:result-rows result)))
+    (cl-postgresql-kit:disconnect connection)))
+#+end_src
+
+=make-connection-from-string= applies libpq-style defaults: =PG*= environment variables, =PGSERVICE= / =PGSERVICEFILE=, and =PGPASSFILE= / =.pgpass= when an explicit password is not supplied. Direct =make-connection= is the explicit builder and does not read those environment or service-file defaults.
+
+=query= returns a result object with column metadata, a command tag, and decoded rows. SQL =NULL= is represented by the exported =+sql-null+= singleton. Use [[https://nerima-lisp.github.io/cl-postgresql-kit/getting-started/][Getting started]] for connection options and bounded result handling.
+
+* Install
+Make this repository visible to ASDF, then load the =cl-postgresql-kit= system. Its direct dependencies are =cl-codec-kit=, =cl-json-kit=, =cl-date-kit=, =cl-concurrent-kit=, =cl-log-kit=, =cl-observability-kit=, and =cl-resilience-kit= from the nerima-lisp package family. TLS is optional; load =cl-postgresql-kit/tls= when =cl+ssl= support is available.
+
+* Documentation
+- [[https://nerima-lisp.github.io/cl-postgresql-kit/getting-started/][Getting started]]
+- [[https://nerima-lisp.github.io/cl-postgresql-kit/reference/api/][API reference]]
+- [[https://nerima-lisp.github.io/cl-postgresql-kit/reference/compatibility/][Compatibility]]
+
+* Development
+The self-contained test system uses an in-memory transport and does not require a running PostgreSQL server:
+
+#+begin_src lisp
+(asdf:test-system "cl-postgresql-kit/test")
+#+end_src
+
+Real-server authentication, socket/TLS interoperability, and server-specific SQL behavior require a separate integration environment. The integration entry point requires an explicit URI and exits with an error when it is absent; it never treats an unavailable server as a passing test:
+
+#+begin_src text
+PGKIT_TEST_URI='postgresql://user@127.0.0.1:5432/database' \
+  sbcl --script scripts/run-integration.lisp
+
+PGKIT_TEST_TLS=required \
+PGKIT_TEST_URI='postgresql://user@127.0.0.1:5432/database?sslmode=verify-full' \
+  sbcl --script scripts/run-integration.lisp
+#+end_src
+
+The URI is not printed by the integration runner. Use ~PGKIT_TEST_TLS=required~ to assert that TLS was actually established; the TLS system is loaded only when the URI or that explicit requirement asks for it.
+
+Run the self-contained coverage measurement with:
+
+#+begin_src text
+sbcl --script scripts/run-coverage.lisp
+#+end_src
+
+The coverage report measures production =src/= forms. Enforce the 100% project target through cl-weave's native thresholds:
+
+#+begin_src text
+PGKIT_COVERAGE_MINIMUM_EXPRESSION=100 \
+PGKIT_COVERAGE_MINIMUM_BRANCH=100 \
+  sbcl --script scripts/run-coverage.lisp
+#+end_src
+
+The strict command exits non-zero when either threshold is not met. The plain command is useful for measuring progress, while live-server authentication, TLS interoperability, and server-specific SQL behavior remain separate integration gates.
+
+Build the docs site with the flake's reproducible orgsite output:
+
+#+begin_src text
+nix build .#docs
+#+end_src
+
+The build runs =orgsite build= and writes =index.html= and =llms.txt= to =result/=. It fails on a broken internal link or a page missing from the navigation in =docs/orgsite.org=.
+
+The flake uses =cl-nix-forge= for reproducible package, test, development-shell, and coverage outputs:
+
+#+begin_src text
+nix run .#test
+nix build .#coverage
+#+end_src
+
+When concurrent Common Lisp sessions share the default SBCL FASL cache, use the repository wrapper to give one verification run its own temporary cache root:
+
+#+begin_src text
+sh scripts/with-isolated-cache.sh nix run .#test
+sh scripts/with-isolated-cache.sh nix develop --command cl-weave list cl-postgresql-kit/test --filter protocol
+#+end_src
+
+The wrapper preserves an explicitly-set =XDG_CACHE_HOME=; otherwise it creates and removes a temporary cache directory for the wrapped command.
+
+* Contributing
+Keep public API changes, protocol behavior, and documentation in sync. Add or update focused tests when changing protocol or state-machine behavior.
+
+* Support
+Use the [[https://github.com/nerima-lisp/cl-postgresql-kit/issues][GitHub issue tracker]] for reproducible bugs, protocol questions, and documentation corrections.
+
+* License
+MIT. See the =:license= declaration in =cl-postgresql-kit.asd=.
