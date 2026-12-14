@@ -138,6 +138,7 @@
       (with-open-file (stream path :direction :input)
         (let ((section nil)
               (matched nil)
+              (found nil)
               (parameters nil))
           (loop for raw-line = (read-line stream nil nil)
                 while raw-line
@@ -153,7 +154,8 @@
                       (setf section
                             (%connection-trim
                              (subseq line 1 (1- (length line))))
-                            matched (string= section service)))
+                            matched (string= section service)
+                            found (or found matched)))
                      ((and matched (position #\= line))
                       (let* ((equals (position #\= line))
                              (name (%connection-trim (subseq line 0 equals)))
@@ -168,7 +170,7 @@
                      (t
                       (%connection-string-parameter-error
                        "service" "Malformed service option in ~A." (namestring path)))))
-          (unless matched
+          (unless found
             (%connection-string-parameter-error
              "service" "Service ~A is not defined in ~A."
              service (namestring path)))
@@ -462,7 +464,8 @@
                         (string-equal (cdr entry) "system"))
                    :default
                    (cdr entry))))))
-    options))
+    (when options
+      (list :tls-options (%normalize-tls-options (getf options :tls-options))))))
 
 (defun %connection-security-options (parameters)
   (let ((options nil))

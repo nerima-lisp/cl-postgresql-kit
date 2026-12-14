@@ -32,12 +32,6 @@
              (make-frame
               #\R
               (join-octets
-               (octets 0 0 0 10)
-               (cstring "OAUTHBEARER")
-               (octets 0)))
-             (make-frame
-              #\R
-              (join-octets
                (octets 0 0 0 11)
                (cl-codec-kit:string-to-octets discovery-response
                                                :encoding :utf-8)))

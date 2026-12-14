@@ -267,7 +267,6 @@
          (cl-postgresql-kit::%make-connection-endpoints
           :host ""
           :hosts '("" "localhost")
-          :hostaddr ""
           :hostaddrs '("" "127.0.0.1")
           :port 5432
           :ports '(5432 5433)
