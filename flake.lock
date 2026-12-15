@@ -1337,16 +1337,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1786360527,
-        "narHash": "sha256-e76lQVaHA5fBoK7wtUMuZs0ogCijrYvEQaORaxRUeao=",
+        "lastModified": 1792597226,
+        "narHash": "sha256-mo1np14L0pCYdYX3Gl/RSSzGzqU0weEfQnokGoa2wZA=",
         "owner": "nerima-lisp",
         "repo": "cl-observability-kit",
-        "rev": "1a49cfc400abb1af7ea381cb57cce5aad3f73d6c",
+        "rev": "c7036f43ac8b69457a2979c2cb2c6806452bd728",
         "type": "github"
       },
       "original": {
         "owner": "nerima-lisp",
-        "ref": "v0.1.0",
+        "ref": "v1.1.0",
         "repo": "cl-observability-kit",
         "type": "github"
       }
@@ -2177,16 +2177,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1786212082,
-        "narHash": "sha256-u4crwztGRtT9tDGgZcUcIvNm7lqtoS9DXJFx27q9U9E=",
+        "lastModified": 1797073489,
+        "narHash": "sha256-KcPk4RGruSzmnSbLdvyIB9lhDch4PvRsJNoRdY11B3s=",
         "owner": "nerima-lisp",
         "repo": "paredit-cli",
-        "rev": "f7a09d3768b2687faed0b325f8d838c9444af85d",
+        "rev": "e4b37e1dcbf1621855a0462c6c728504ed5cf4c0",
         "type": "github"
       },
       "original": {
         "owner": "nerima-lisp",
-        "ref": "v1.6.0",
+        "ref": "v1.7.5",
         "repo": "paredit-cli",
         "type": "github"
       }

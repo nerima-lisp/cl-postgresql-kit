@@ -27,7 +27,7 @@
     };
 
     paredit-cli = {
-      url = "github:nerima-lisp/paredit-cli/v1.6.0";
+      url = "github:nerima-lisp/paredit-cli/v1.7.5";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.treefmt-nix.follows = "treefmt-nix";
     };
@@ -92,7 +92,7 @@
     };
 
     cl-observability-kit = {
-      url = "github:nerima-lisp/cl-observability-kit/v0.1.0";
+      url = "github:nerima-lisp/cl-observability-kit/v1.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.cl-concurrent-kit.follows = "cl-concurrent-kit";
       inputs.cl-boundary-kit.follows = "cl-boundary-kit";
